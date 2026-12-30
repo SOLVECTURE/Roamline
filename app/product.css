@@ -1,0 +1,220 @@
+.product-layout {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: clamp(28px, 6vw, 108px);
+  margin: 26px 0 84px;
+  align-items: start;
+}
+.gallery {
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+}
+.stage,
+.crop {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--panel);
+}
+.stage {
+  touch-action: pan-y;
+  user-select: none;
+}
+.crop {
+  overflow: hidden;
+}
+.crop img {
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.45s var(--ease);
+  animation: fade 0.26s;
+}
+@keyframes fade {
+  from {
+    opacity: 0.55;
+  }
+}
+.stage button.icon,
+.zoom button.icon {
+  position: absolute;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 5px #0001;
+}
+.stage .icon:hover,
+.zoom .icon:hover {
+  background: var(--green);
+  color: var(--paper);
+}
+.prev,
+.next {
+  top: calc(50% - 22px);
+}
+.prev {
+  left: 10px;
+}
+.next {
+  right: 10px;
+}
+.expand {
+  right: 12px;
+  top: 12px;
+}
+.stage .pin {
+  margin: -22px 0 0 -22px;
+  box-shadow: 0 0 0 6px #ffffff42;
+}
+.stage .pin svg {
+  width: 18px;
+}
+.annotation {
+  display: grid;
+  position: absolute;
+  bottom: 4%;
+  left: 5%;
+  width: 90%;
+  font-size: 15px;
+  text-align: left;
+  background: var(--paper);
+  padding: 16px 48px 16px 18px;
+  animation: appear 0.24s;
+}
+.annotation svg {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+}
+.thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.thumbs button {
+  width: 16%;
+  border: 2px solid transparent;
+  padding: 2px;
+}
+.thumbs button[aria-pressed="true"] {
+  border-color: var(--green);
+}
+.zoom {
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.zoom img {
+  width: min(96vw, 95dvh);
+  cursor: zoom-in;
+}
+.zoom img.magnified {
+  max-width: none;
+  width: 155vmax;
+  cursor: zoom-out;
+}
+.zoom button.icon {
+  position: fixed;
+}
+.buy h1 {
+  font-size: clamp(37px, 4.2vw, 80px);
+  margin: 0.2em 0;
+}
+.buy .cost {
+  font-size: 22px;
+}
+.buy p {
+  max-width: 55ch;
+  margin-bottom: 26px;
+}
+.buy details:first-of-type {
+  margin-top: 30px;
+}
+.color:after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--shade);
+}
+.color[aria-pressed="true"] {
+  border-color: var(--green);
+}
+.guide {
+  animation: appear 0.22s;
+}
+.stickyBuy {
+  display: none;
+}
+.tableWrap th {
+  vertical-align: top;
+}
+@media (max-width: 760px) {
+  .product-layout {
+    grid-template-columns: 1fr;
+    margin: 18px 0 48px;
+    gap: 22px;
+  }
+  .gallery {
+    position: static;
+  }
+  .stickyBuy {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--paper);
+    padding: 12px 5% max(12px, env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px #0001;
+    font-size: 13px;
+    z-index: 4;
+    animation: appear 0.2s;
+  }
+  .stickyBuy button {
+    font-size: 14px;
+    min-width: 130px;
+    padding-inline: 12px;
+  }
+  .stage .pin {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin: -18px 0 0 -18px;
+  }
+  .gallery .thumbs {
+    margin-top: 8px;
+  }
+  body:has(.stickyBuy) footer {
+    padding-bottom: 100px;
+  }
+}
+
+.thumbs {
+  align-items: center;
+}
+.thumbs button.explore {
+  margin-left: auto;
+  width: auto;
+  font-size: 14px;
+  min-height: 44px;
+  text-decoration: underline;
+  font-weight: 800;
+  border: none;
+}
+.sizeLabel {
+  margin: 18px 0 8px;
+}
+.subhead {
+  font:
+    800 18px/1.5 "Manrope Variable",
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.stage:has(.pin) .prev,
+.stage:has(.pin) .next {
+  visibility: hidden;
+}

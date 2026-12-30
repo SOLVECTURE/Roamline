@@ -1,0 +1,389 @@
+.mast {
+  background: var(--paper);
+  color: var(--green);
+  border-bottom: 1px solid var(--line);
+}
+.mastInner,
+.deskNav,
+.tools,
+.brand {
+  display: flex;
+  align-items: center;
+}
+.mastInner {
+  min-height: 80px;
+  padding: 0 var(--gutter);
+  max-width: 1920px;
+  margin: auto;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 750;
+}
+.brand {
+  font:
+    400 29px/1 Anton,
+    sans-serif;
+  letter-spacing: -0.015em;
+  gap: 6px;
+}
+.brand:hover {
+  text-decoration: none;
+}
+.deskNav {
+  gap: clamp(22px, 2.5vw, 50px);
+}
+.deskNav > * {
+  position: relative;
+  padding: 16px 0;
+}
+.deskNav > *:hover {
+  text-decoration: none;
+}
+.deskNav > *:after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.18s;
+}
+.deskNav > *:hover:after {
+  transform: scaleX(1);
+}
+.tools b {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font:
+    700 11px/19px "Manrope Variable",
+    sans-serif;
+  background: var(--rust);
+  color: var(--paper);
+  border-radius: 50%;
+  width: 19px;
+  animation: pop 0.35s;
+}
+.mast .mobileOnly {
+  display: none;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 10;
+  background: var(--paper);
+  padding: 12px;
+}
+.skip:focus {
+  top: 12px;
+}
+footer {
+  padding: 56px var(--gutter) 24px;
+  background: #102e26;
+  color: #faf8ee;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr 1fr;
+  gap: 24px;
+}
+.footer-grid nav {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  font-weight: 700;
+}
+.footer-end {
+  border-top: 1px solid #587367;
+  margin-top: 36px;
+  padding-top: 20px;
+}
+.footer-end small {
+  color: inherit;
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+}
+dialog::backdrop {
+  background: #061a1399;
+}
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 510px);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.sheet {
+  min-height: 100%;
+  padding: 0 clamp(18px, 3vw, 34px) 36px;
+}
+.sheetHead {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  z-index: 3;
+  margin-bottom: 22px;
+}
+.sheetHead strong {
+  font-size: 20px;
+}
+.sheet h2 {
+  font-size: 32px;
+}
+.sheet .line {
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  font-size: 14px;
+}
+.sheet .preview {
+  max-height: 32dvh;
+  object-fit: contain;
+  background: var(--panel);
+}
+.drawer.mega {
+  width: 100%;
+  height: auto;
+  max-height: 94dvh;
+  padding: 0 4%;
+}
+.menuColumns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+.mega .menuColumns {
+  grid-template-columns: repeat(4, 1fr);
+}
+.menuColumns nav a {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 0;
+}
+.menuColumns img {
+  margin-bottom: 14px;
+}
+.card {
+  min-width: 0;
+}
+.cardPhoto {
+  position: relative;
+  background: var(--panel);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.cardPhoto img {
+  aspect-ratio: 1;
+}
+.cardPhoto .alternate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition:
+    opacity 0.32s ease,
+    transform 0.55s var(--ease);
+  transform: scale(1.035);
+}
+.card a.row {
+  margin-top: 14px;
+  align-items: flex-start;
+  font-size: clamp(14px, 1.18vw, 20px);
+}
+.card a.row strong {
+  font-weight: 800;
+}
+.card small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  min-height: 34px;
+}
+.card small i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+.cardPhoto .heart {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: #faf9f2ee;
+  color: #15392f;
+}
+.cardPhoto .heart[aria-pressed="true"] {
+  color: #a0391a;
+}
+.heart[aria-pressed="true"] svg,
+.favorite[aria-pressed="true"] svg {
+  animation: pop 0.29s var(--ease);
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.quick {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  transition:
+    transform 0.2s var(--ease),
+    opacity 0.2s;
+}
+.quick button {
+  background: #faf9f2;
+  color: #15392f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.quick button:last-child {
+  flex: 1;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.quick button:hover {
+  background: #173229;
+  color: white;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cardPhoto:not(:hover, :focus-within) .quick {
+    transform: translateY(55px);
+    opacity: 0;
+  }
+  .cardPhoto a:hover .alternate {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 960px) {
+  .deskNav {
+    display: none;
+  }
+  .mast .mobileOnly {
+    display: flex;
+  }
+  .mastInner {
+    min-height: 66px;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .mast .brand {
+    margin-right: auto;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand svg {
+    width: 31px;
+  }
+}
+@media (max-width: 700px) {
+  .tools .wide {
+    display: none;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-grid > div {
+    grid-column: span 2;
+  }
+  .card a.row {
+    font-size: 13px;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 9px;
+  }
+  .quick {
+    bottom: 6px;
+    left: auto;
+    right: 6px;
+    gap: 4px;
+  }
+  .quick button:last-child {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .quick span {
+    display: none;
+  }
+  .cardPhoto .heart {
+    top: 6px;
+    right: 6px;
+  }
+  .card small {
+    font-size: 12px;
+  }
+  .card small i {
+    width: 9px;
+    height: 9px;
+  }
+  .card .row {
+    gap: 4px;
+  }
+  .sheet .line {
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+  }
+}
+
+@media (hover: none) {
+  .cardPhoto .quick {
+    inset: auto 0 0;
+    position: relative;
+    padding: 0;
+    gap: 0;
+    justify-content: space-between;
+    background: var(--panel);
+  }
+  .cardPhoto .quick button {
+    background: transparent;
+    color: var(--green);
+  }
+  .cardPhoto {
+    aspect-ratio: auto;
+  }
+  .quick button:last-child {
+    flex: 1;
+    font-size: 12px;
+  }
+  .quick span {
+    display: inline;
+  }
+  .cardPhoto .alternate {
+    height: auto;
+  }
+  .cardPhoto > a {
+    position: relative;
+    display: block;
+  }
+}
